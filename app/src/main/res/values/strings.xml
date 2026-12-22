@@ -1,8 +1,83 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="disclaimer_short">Дисклеймер: приложение работает исключительно в режиме чтения (read-only) и не изменяет никакие файлы на устройстве.</string>
-    <string name="disclaimer_full">Это диагностическое приложение работает строго в режиме чтения (read-only).\n\n• Оно НЕ изменяет, НЕ создаёт и НЕ удаляет системные или пользовательские файлы.\n• Оно НЕ модифицирует разделы, загрузчик или параметры ядра.\n• Запрос root-прав (команда su -c id) используется исключительно для проверки того, выдаёт ли установленный root-менеджер права суперпользователя.\n\nВсе проверки следов root и temp-root выполняются путём безопасного чтения доступных путей, свойств сборки (getprop), списка пакетов и таблицы монтирования (/proc/mounts).</string>
-    <string name="btn_check_with_root">Проверить с запросом Root</string>
-    <string name="btn_check_no_root">Только следы (без Root)</string>
-    <string name="status_idle">Нажмите кнопку для запуска диагностики</string>
+    <string name="version_badge">v1.1.0 • Read-Only</string>
+    <string name="disclaimer_btn">Disclaimer</string>
+    <string name="theme_btn">Theme</string>
+    <string name="disclaimer_title">Disclaimer (Read-Only)</string>
+    <string name="disclaimer_ok">Got it</string>
+    <string name="disclaimer_short">Disclaimer: This app runs strictly in read-only mode and never modifies any files on your device.</string>
+    <string name="disclaimer_full">This diagnostic application operates strictly in read-only mode.\n\n• It NEVER modifies, creates, or deletes any system or user files.\n• It NEVER alters partitions, bootloader state, or kernel parameters.\n• Requesting root access (su -c id) is optional and used solely to verify whether an installed root manager grants superuser privileges.\n\nAll root and temp-root trace checks are performed by safely reading accessible paths, build properties (getprop), installed packages, and the mount table (/proc/mounts).</string>
+
+    <string name="btn_check_with_root">Scan with Root</string>
+    <string name="btn_check_no_root">Traces Only (No Root)</string>
+    <string name="status_idle">Tap a button below to start diagnostics</string>
+    <string name="status_scanning_root">Requesting Root &amp; scanning…</string>
+    <string name="status_scanning_traces">Scanning for traces…</string>
+    <string name="trace_score_idle">Traces: —</string>
+    <string name="trace_score_fmt">Indicators detected: %1$d of %2$d (%3$d%%)</string>
+
+    <string name="summary_root_granted">Active Root access confirmed</string>
+    <string name="summary_clean">Clean — no Root traces detected</string>
+    <string name="summary_minimal">Minimal traces detected</string>
+    <string name="summary_multiple">Multiple Root / Temp-Root traces detected</string>
+
+    <!-- Theme Customizer -->
+    <string name="theme_dialog_title">Appearance &amp; Theme</string>
+    <string name="theme_mode_label">Theme Preset</string>
+    <string name="theme_classic">Classic</string>
+    <string name="theme_neon">Neon</string>
+    <string name="theme_custom">Custom</string>
+    <string name="custom_accent_label">Accent &amp; Button Color</string>
+    <string name="custom_bg_label">Background Color</string>
+    <string name="custom_card_label">Card Color</string>
+    <string name="custom_radius_label">Button Corner Radius</string>
+    <string name="radius_sharp">Sharp (4dp)</string>
+    <string name="radius_rounded">Rounded (12dp)</string>
+    <string name="radius_pill">Pill (28dp)</string>
+    <string name="custom_layout_label">Button Arrangement</string>
+    <string name="layout_row">Side-by-side</string>
+    <string name="layout_stacked">Stacked (Full width)</string>
+    <string name="theme_apply">Apply</string>
+    <string name="theme_reset">Reset</string>
+
+    <!-- Inspector Categories & Titles -->
+    <string name="cat_root">Root Access</string>
+    <string name="cat_binaries">Binaries</string>
+    <string name="cat_managers">Managers</string>
+    <string name="cat_artifacts">File Artifacts</string>
+    <string name="cat_system">System</string>
+    <string name="cat_mounts">System &amp; Mounts</string>
+
+    <string name="title_su_exec">su Execution (uid=0)</string>
+    <string name="title_su_bins">su Binaries</string>
+    <string name="title_magisk_busybox">Magisk / BusyBox Binaries</string>
+    <string name="title_packages">Root / Xposed Manager Apps</string>
+    <string name="title_artifacts">Root / Temp-Root Artifacts</string>
+    <string name="title_build_props">Build Properties (getprop)</string>
+    <string name="title_boot_selinux">Bootloader &amp; SELinux</string>
+    <string name="title_mounts">Mount Table (/proc/mounts)</string>
+
+    <!-- Inspector Badges & Details -->
+    <string name="badge_skipped">SKIPPED</string>
+    <string name="badge_timeout">TIMEOUT</string>
+    <string name="badge_granted">GRANTED</string>
+    <string name="badge_denied">DENIED</string>
+    <string name="badge_not_found">NOT FOUND</string>
+    <string name="badge_clean">CLEAN</string>
+    <string name="badge_normal">NORMAL</string>
+    <string name="badge_found_fmt">FOUND (%1$d)</string>
+    <string name="badge_traces_fmt">TRACES (%1$d)</string>
+    <string name="badge_anomalies_fmt">ANOMALIES (%1$d)</string>
+
+    <string name="detail_su_skipped">Scan without requesting superuser privileges</string>
+    <string name="detail_su_timeout">Root manager did not respond within 8 seconds</string>
+    <string name="detail_su_exit_fmt">Exit code: %1$d</string>
+    <string name="detail_su_unavailable_fmt">su binary unavailable (%1$s)</string>
+    <string name="detail_paths_found_fmt">Found (%1$d): %2$s</string>
+    <string name="detail_paths_clean_fmt">Checked %1$d paths — nothing detected</string>
+    <string name="detail_pkgs_found_fmt">Installed: %1$s</string>
+    <string name="detail_pkgs_clean_fmt">Checked %1$d packages — none detected</string>
+    <string name="detail_mounts_clean">No suspicious mount points found in /proc/mounts</string>
+    <string name="detail_flash_unlocked">flash.locked=0 (unlocked)</string>
+    <string name="selinux_unknown">Unknown</string>
 </resources>

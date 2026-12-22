@@ -1,27 +1,34 @@
 # Root Trace Checker
 
-Безопасное диагностическое Android-приложение для проверки наличия root-доступа и количества следов, оставленных постоянным или временным (temp-root) получением привилегий.
+A safe, strictly **read-only** Android diagnostic application that checks for active root access and detects how many traces were left behind by permanent or temporary (`temp-root`) privilege escalation.
 
-## Дисклеймер
+## Disclaimer
 
-Приложение работает **исключительно в режиме чтения (read-only)**.
-- Оно **не изменяет, не создаёт и не удаляет** системные или пользовательские файлы.
-- Оно **не модифицирует** разделы, загрузчик или параметры ядра.
-- Запрос root-прав (`su -c id`) выполняется только по нажатию пользователя и используется исключительно для проверки того, выдаёт ли установленный менеджер права суперпользователя (`uid=0`).
+This application operates **exclusively in read-only mode**:
+- It **never modifies, creates, or deletes** any system or user files.
+- It **never alters** partitions, bootloader state, or kernel parameters.
+- Requesting root access (`su -c id`) is optional, triggered only by the user, and used solely to verify whether an installed root manager grants `uid=0`.
 
-## Что проверяется
+## Features (v1.1.0)
 
-1. **Root-доступ (`su -c id`)** — проверка фактического получения `uid=0` (опционально, с запросом или без).
-2. **Бинарные файлы `su`, `magisk`, `busybox`** — проверка стандартных путей в `/system`, `/vendor`, `/sbin`, `/data/local`.
-3. **Установленные менеджеры и модули** — проверка наличия пакетов Magisk, KernelSU, APatch, SuperSU, LSPosed/Xposed и др.
-4. **Файловые артефакты Root / Temp-Root** — проверка директорий и временных файлов (`/data/adb/*`, `/cache/magisk.log`, `/data/local/tmp/*`).
-5. **Свойства сборки (`getprop`)** — `ro.build.tags` (`test-keys`), `ro.debuggable`, `ro.secure`.
-6. **Загрузчик и SELinux** — `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, состояние SELinux (`Enforcing` / `Permissive`).
-7. **Таблица монтирования (`/proc/mounts`)** — поиск следов `magisk`, `kernelsu`, `apatch`, `overlay` или `rw` на системных разделах.
+- **Bilingual Support (EN / RU):** Automatically adapts to your device's system language (English or Russian).
+- **3 UI Themes & Customizer:**
+  - **Classic:** Clean Material 3 dark slate interface.
+  - **Neon:** High-contrast cyberpunk aesthetic with glowing cyan/magenta accents and redesigned button layout.
+  - **Custom:** Customize accent, background, and card colors, button corner radius, and button arrangement (side-by-side or stacked), persisted automatically.
+- **Comprehensive Read-Only Diagnostics:**
+  1. **Root Access (`su -c id`)** — verifies whether `uid=0` is granted.
+  2. **`su`, `magisk`, `busybox` Binaries** — checks standard paths in `/system`, `/vendor`, `/sbin`, `/data/local`.
+  3. **Root & Framework Managers** — checks installed packages (Magisk, KernelSU, APatch, SuperSU, LSPosed/Xposed, etc.).
+  4. **Filesystem Artifacts** — checks leftover directories/files in `/data/adb/*`, `/cache/magisk.log`, `/data/local/tmp/*`, etc.
+  5. **Build & System Properties** — `ro.build.tags` (`test-keys`), `ro.debuggable`, `ro.secure`.
+  6. **Bootloader & SELinux** — `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, SELinux (`Enforcing` / `Permissive`).
+  7. **Mount Table (`/proc/mounts`)** — scans for `magisk`, `kernelsu`, `apatch`, `overlay`, or `rw` system mounts.
 
-## Сборка
+## Build
 
 ```bash
 gradle assembleDebug
 ```
-Готовый APK доступен в разделе **Releases**.
+
+Pre-built APKs are available in **Releases** and in the `releases/` directory.

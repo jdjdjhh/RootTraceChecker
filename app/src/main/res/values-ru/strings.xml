@@ -1,0 +1,83 @@
+<resources>
+    <string name="app_name">Root Trace Checker</string>
+    <string name="version_badge">v1.1.0 • Read-Only</string>
+    <string name="disclaimer_btn">Дисклеймер</string>
+    <string name="theme_btn">Тема</string>
+    <string name="disclaimer_title">Дисклеймер (Read-Only)</string>
+    <string name="disclaimer_ok">Понятно</string>
+    <string name="disclaimer_short">Дисклеймер: приложение работает исключительно в режиме чтения (read-only) и не изменяет никакие файлы на устройстве.</string>
+    <string name="disclaimer_full">Это диагностическое приложение работает строго в режиме чтения (read-only).\n\n• Оно НЕ изменяет, НЕ создаёт и НЕ удаляет системные или пользовательские файлы.\n• Оно НЕ модифицирует разделы, загрузчик или параметры ядра.\n• Запрос root-прав (команда su -c id) используется исключительно для проверки того, выдаёт ли установленный root-менеджер права суперпользователя.\n\nВсе проверки следов root и temp-root выполняются путём безопасного чтения доступных путей, свойств сборки (getprop), списка пакетов и таблицы монтирования (/proc/mounts).</string>
+
+    <string name="btn_check_with_root">Проверить с Root</string>
+    <string name="btn_check_no_root">Только следы (без Root)</string>
+    <string name="status_idle">Нажмите кнопку ниже для запуска диагностики</string>
+    <string name="status_scanning_root">Запрос Root и сканирование…</string>
+    <string name="status_scanning_traces">Сканирование следов…</string>
+    <string name="trace_score_idle">Следы: —</string>
+    <string name="trace_score_fmt">Обнаружено индикаторов: %1$d из %2$d (%3$d%%)</string>
+
+    <string name="summary_root_granted">Активный Root-доступ подтверждён</string>
+    <string name="summary_clean">Чисто — следов Root не обнаружено</string>
+    <string name="summary_minimal">Обнаружены минимальные следы</string>
+    <string name="summary_multiple">Обнаружены множественные следы Root / Temp-Root</string>
+
+    <!-- Theme Customizer -->
+    <string name="theme_dialog_title">Оформление и тема</string>
+    <string name="theme_mode_label">Стиль интерфейса</string>
+    <string name="theme_classic">Классика</string>
+    <string name="theme_neon">Неоновая</string>
+    <string name="theme_custom">Кастом</string>
+    <string name="custom_accent_label">Цвет акцента и кнопок</string>
+    <string name="custom_bg_label">Цвет фона</string>
+    <string name="custom_card_label">Цвет карточек</string>
+    <string name="custom_radius_label">Скругление кнопок</string>
+    <string name="radius_sharp">Острые (4dp)</string>
+    <string name="radius_rounded">Округлые (12dp)</string>
+    <string name="radius_pill">Капсула (28dp)</string>
+    <string name="custom_layout_label">Расположение кнопок</string>
+    <string name="layout_row">В один ряд</string>
+    <string name="layout_stacked">Друг под другом</string>
+    <string name="theme_apply">Применить</string>
+    <string name="theme_reset">Сброс</string>
+
+    <!-- Inspector Categories & Titles -->
+    <string name="cat_root">Root-доступ</string>
+    <string name="cat_binaries">Бинарники</string>
+    <string name="cat_managers">Менеджеры</string>
+    <string name="cat_artifacts">Файловые следы</string>
+    <string name="cat_system">Система</string>
+    <string name="cat_mounts">Система и Mounts</string>
+
+    <string name="title_su_exec">Запрос su (uid=0)</string>
+    <string name="title_su_bins">Бинарные файлы su</string>
+    <string name="title_magisk_busybox">Бинарники Magisk / BusyBox</string>
+    <string name="title_packages">Приложения управления Root / Xposed</string>
+    <string name="title_artifacts">Артефакты Root / Temp-Root</string>
+    <string name="title_build_props">Свойства сборки (getprop)</string>
+    <string name="title_boot_selinux">Загрузчик и SELinux</string>
+    <string name="title_mounts">Таблица монтирования (/proc/mounts)</string>
+
+    <!-- Inspector Badges & Details -->
+    <string name="badge_skipped">ПРОПУЩЕНО</string>
+    <string name="badge_timeout">ТАЙМАУТ</string>
+    <string name="badge_granted">ПОЛУЧЕН</string>
+    <string name="badge_denied">ОТКЛОНЁН</string>
+    <string name="badge_not_found">НЕ НАЙДЕНО</string>
+    <string name="badge_clean">ЧИСТО</string>
+    <string name="badge_normal">НОРМА</string>
+    <string name="badge_found_fmt">НАЙДЕНО (%1$d)</string>
+    <string name="badge_traces_fmt">СЛЕДЫ (%1$d)</string>
+    <string name="badge_anomalies_fmt">ОТКЛОНЕНИЯ (%1$d)</string>
+
+    <string name="detail_su_skipped">Проверка без запроса прав суперпользователя</string>
+    <string name="detail_su_timeout">Ожидание ответа от менеджера прав превысило 8 секунд</string>
+    <string name="detail_su_exit_fmt">Код выхода: %1$d</string>
+    <string name="detail_su_unavailable_fmt">Бинарник su недоступен (%1$s)</string>
+    <string name="detail_paths_found_fmt">Найдено (%1$d): %2$s</string>
+    <string name="detail_paths_clean_fmt">Проверено путей: %1$d — ничего не обнаружено</string>
+    <string name="detail_pkgs_found_fmt">Установлены: %1$s</string>
+    <string name="detail_pkgs_clean_fmt">Проверено пакетов: %1$d — не обнаружены</string>
+    <string name="detail_mounts_clean">Подозрительных точек монтирования в /proc/mounts не найдено</string>
+    <string name="detail_flash_unlocked">flash.locked=0 (разблокирован)</string>
+    <string name="selinux_unknown">Неизвестно</string>
+</resources>

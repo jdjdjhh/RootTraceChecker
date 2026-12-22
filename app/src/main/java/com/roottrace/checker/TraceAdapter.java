@@ -9,12 +9,20 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.card.MaterialCardView;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class TraceAdapter extends RecyclerView.Adapter<TraceAdapter.ViewHolder> {
 
     private final List<TraceCheckResult> items = new ArrayList<>();
+    private ThemeConfig themeConfig;
+
+    public void setThemeConfig(ThemeConfig config) {
+        this.themeConfig = config;
+        notifyDataSetChanged();
+    }
 
     public void submitList(List<TraceCheckResult> newItems) {
         items.clear();
@@ -39,8 +47,14 @@ public class TraceAdapter extends RecyclerView.Adapter<TraceAdapter.ViewHolder> 
         holder.tvDetails.setText(item.details);
 
         int colorRes = item.detected ? R.color.accent_red : R.color.accent_green;
-        int color = ContextCompat.getColor(holder.itemView.getContext(), colorRes);
-        holder.tvBadge.setTextColor(color);
+        int statusColor = ContextCompat.getColor(holder.itemView.getContext(), colorRes);
+        holder.tvBadge.setTextColor(statusColor);
+
+        if (themeConfig != null) {
+            holder.card.setCardBackgroundColor(themeConfig.cardColor);
+            holder.card.setStrokeColor(item.detected ? statusColor : themeConfig.strokeColor);
+            holder.tvCategory.setTextColor(themeConfig.accentColor);
+        }
     }
 
     @Override
@@ -49,6 +63,7 @@ public class TraceAdapter extends RecyclerView.Adapter<TraceAdapter.ViewHolder> 
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
+        final MaterialCardView card;
         final TextView tvCategory;
         final TextView tvBadge;
         final TextView tvTitle;
@@ -56,6 +71,7 @@ public class TraceAdapter extends RecyclerView.Adapter<TraceAdapter.ViewHolder> 
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
+            card = (MaterialCardView) itemView;
             tvCategory = itemView.findViewById(R.id.tvCategory);
             tvBadge = itemView.findViewById(R.id.tvBadge);
             tvTitle = itemView.findViewById(R.id.tvTitle);

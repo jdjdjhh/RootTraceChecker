@@ -95,26 +95,29 @@ public class RootTraceInspector {
         boolean rootGranted = false;
 
         if (requestRoot) {
-            TraceCheckResult suCheck = checkSuExecution();
+            TraceCheckResult suCheck = checkSuExecution(context);
             rootGranted = suCheck.detected;
             results.add(suCheck);
         } else {
             results.add(new TraceCheckResult(
-                    "Root-доступ",
-                    "Запрос su (uid=0)",
+                    context.getString(R.string.cat_root),
+                    context.getString(R.string.title_su_exec),
                     false,
-                    "ПРОПУЩЕНО",
-                    "Проверка без запроса прав суперпользователя"
+                    context.getString(R.string.badge_skipped),
+                    context.getString(R.string.detail_su_skipped)
             ));
         }
 
-        results.add(checkPaths("Бинарники", "Бинарные файлы su", SU_PATHS));
-        results.add(checkPaths("Бинарники", "Бинарники Magisk / BusyBox", BUSYBOX_MAGISK_BINS));
+        results.add(checkPaths(context, context.getString(R.string.cat_binaries),
+                context.getString(R.string.title_su_bins), SU_PATHS));
+        results.add(checkPaths(context, context.getString(R.string.cat_binaries),
+                context.getString(R.string.title_magisk_busybox), BUSYBOX_MAGISK_BINS));
         results.add(checkPackages(context));
-        results.add(checkPaths("Файловые следы", "Артефакты Root / Temp-Root", ARTIFACT_PATHS));
-        results.add(checkBuildProperties());
-        results.add(checkBootAndSelinux());
-        results.add(checkMounts());
+        results.add(checkPaths(context, context.getString(R.string.cat_artifacts),
+                context.getString(R.string.title_artifacts), ARTIFACT_PATHS));
+        results.add(checkBuildProperties(context));
+        results.add(checkBootAndSelinux(context));
+        results.add(checkMounts(context));
 
         int detected = 0;
         for (TraceCheckResult r : results) {
@@ -123,7 +126,7 @@ public class RootTraceInspector {
         return new Report(results, detected, results.size(), rootGranted);
     }
 
-    private static TraceCheckResult checkSuExecution() {
+    private static TraceCheckResult checkSuExecution(Context context) {
         Process process = null;
         try {
             process = new ProcessBuilder("su", "-c", "id").redirectErrorStream(true).start();
@@ -131,11 +134,11 @@ public class RootTraceInspector {
             if (!finished) {
                 process.destroyForcibly();
                 return new TraceCheckResult(
-                        "Root-доступ",
-                        "Запрос su (uid=0)",
+                        context.getString(R.string.cat_root),
+                        context.getString(R.string.title_su_exec),
                         false,
-                        "ТАЙМАУТ",
-                        "Ожидание ответа от менеджера прав превысило 8 секунд"
+                        context.getString(R.string.badge_timeout),
+                        context.getString(R.string.detail_su_timeout)
                 );
             }
             StringBuilder output = new StringBuilder();
@@ -149,19 +152,19 @@ public class RootTraceInspector {
             String outStr = output.toString().trim();
             boolean granted = process.exitValue() == 0 && outStr.contains("uid=0");
             return new TraceCheckResult(
-                    "Root-доступ",
-                    "Запрос su (uid=0)",
+                    context.getString(R.string.cat_root),
+                    context.getString(R.string.title_su_exec),
                     granted,
-                    granted ? "ПОЛУЧЕН" : "ОТКЛОНЁН",
-                    outStr.isEmpty() ? "Код выхода: " + process.exitValue() : outStr
+                    context.getString(granted ? R.string.badge_granted : R.string.badge_denied),
+                    outStr.isEmpty() ? context.getString(R.string.detail_su_exit_fmt, process.exitValue()) : outStr
             );
         } catch (Exception e) {
             return new TraceCheckResult(
-                    "Root-доступ",
-                    "Запрос su (uid=0)",
+                    context.getString(R.string.cat_root),
+                    context.getString(R.string.title_su_exec),
                     false,
-                    "НЕ НАЙДЕНО",
-                    "Бинарник su недоступен (" + e.getClass().getSimpleName() + ")"
+                    context.getString(R.string.badge_not_found),
+                    context.getString(R.string.detail_su_unavailable_fmt, e.getClass().getSimpleName())
             );
         } finally {
             if (process != null) {
@@ -170,7 +173,7 @@ public class RootTraceInspector {
         }
     }
 
-    private static TraceCheckResult checkPaths(String category, String title, String[] paths) {
+    private static TraceCheckResult checkPaths(Context context, String category, String title, String[] paths) {
         List<String> found = new ArrayList<>();
         for (String path : paths) {
             try {
@@ -183,13 +186,14 @@ public class RootTraceInspector {
         }
         boolean detected = !found.isEmpty();
         String details = detected
-                ? "Найдено (" + found.size() + "): " + String.join(", ", found)
-                : "Проверено путей: " + paths.length + " — ничего не обнаружено";
+                ? context.getString(R.string.detail_paths_found_fmt, found.size(), String.join(", ", found))
+                : context.getString(R.string.detail_paths_clean_fmt, paths.length);
         return new TraceCheckResult(
                 category,
                 title,
                 detected,
-                detected ? "НАЙДЕНО (" + found.size() + ")" : "ЧИСТО",
+                detected ? context.getString(R.string.badge_found_fmt, found.size())
+                        : context.getString(R.string.badge_clean),
                 details
         );
     }
@@ -206,18 +210,19 @@ public class RootTraceInspector {
         }
         boolean detected = !found.isEmpty();
         String details = detected
-                ? "Установлены: " + String.join(", ", found)
-                : "Проверено пакетов: " + KNOWN_PACKAGES.size() + " — не обнаружены";
+                ? context.getString(R.string.detail_pkgs_found_fmt, String.join(", ", found))
+                : context.getString(R.string.detail_pkgs_clean_fmt, KNOWN_PACKAGES.size());
         return new TraceCheckResult(
-                "Менеджеры",
-                "Приложения управления Root / Xposed",
+                context.getString(R.string.cat_managers),
+                context.getString(R.string.title_packages),
                 detected,
-                detected ? "НАЙДЕНО (" + found.size() + ")" : "ЧИСТО",
+                detected ? context.getString(R.string.badge_found_fmt, found.size())
+                        : context.getString(R.string.badge_clean),
                 details
         );
     }
 
-    private static TraceCheckResult checkBuildProperties() {
+    private static TraceCheckResult checkBuildProperties(Context context) {
         List<String> anomalies = new ArrayList<>();
         String tags = Build.TAGS != null ? Build.TAGS : "";
         if (tags.contains("test-keys")) {
@@ -236,25 +241,26 @@ public class RootTraceInspector {
                 ? String.join(", ", anomalies)
                 : "tags=" + tags + ", debuggable=" + debuggable + ", secure=" + secure;
         return new TraceCheckResult(
-                "Система",
-                "Свойства сборки (Build & Props)",
+                context.getString(R.string.cat_system),
+                context.getString(R.string.title_build_props),
                 detected,
-                detected ? "СЛЕДЫ (" + anomalies.size() + ")" : "ЧИСТО",
+                detected ? context.getString(R.string.badge_traces_fmt, anomalies.size())
+                        : context.getString(R.string.badge_clean),
                 details
         );
     }
 
-    private static TraceCheckResult checkBootAndSelinux() {
+    private static TraceCheckResult checkBootAndSelinux(Context context) {
         List<String> notes = new ArrayList<>();
         String verifiedBoot = getProp("ro.boot.verifiedbootstate");
         String flashLocked = getProp("ro.boot.flash.locked");
-        String selinux = readSelinuxState();
+        String selinux = readSelinuxState(context);
 
         if ("orange".equalsIgnoreCase(verifiedBoot) || "yellow".equalsIgnoreCase(verifiedBoot)) {
             notes.add("verifiedbootstate=" + verifiedBoot);
         }
         if ("0".equals(flashLocked)) {
-            notes.add("flash.locked=0 (разблокирован)");
+            notes.add(context.getString(R.string.detail_flash_unlocked));
         }
         if ("Permissive".equalsIgnoreCase(selinux)) {
             notes.add("SELinux=Permissive");
@@ -264,15 +270,16 @@ public class RootTraceInspector {
                 + ", verifiedboot: " + (verifiedBoot.isEmpty() ? "n/a" : verifiedBoot)
                 + ", flash.locked: " + (flashLocked.isEmpty() ? "n/a" : flashLocked);
         return new TraceCheckResult(
-                "Система",
-                "Загрузчик и SELinux",
+                context.getString(R.string.cat_system),
+                context.getString(R.string.title_boot_selinux),
                 detected,
-                detected ? "ОТКЛОНЕНИЯ (" + notes.size() + ")" : "НОРМА",
+                detected ? context.getString(R.string.badge_anomalies_fmt, notes.size())
+                        : context.getString(R.string.badge_normal),
                 detected ? String.join(", ", notes) + " | " + summary : summary
         );
     }
 
-    private static TraceCheckResult checkMounts() {
+    private static TraceCheckResult checkMounts(Context context) {
         List<String> suspicious = new ArrayList<>();
         File mountsFile = new File("/proc/mounts");
         if (mountsFile.canRead()) {
@@ -294,12 +301,13 @@ public class RootTraceInspector {
         boolean detected = !suspicious.isEmpty();
         String details = detected
                 ? String.join("\n", suspicious)
-                : "Подозрительных точек монтирования в /proc/mounts не найдено";
+                : context.getString(R.string.detail_mounts_clean);
         return new TraceCheckResult(
-                "Система и Mounts",
-                "Таблица монтирования (/proc/mounts)",
+                context.getString(R.string.cat_mounts),
+                context.getString(R.string.title_mounts),
                 detected,
-                detected ? "СЛЕДЫ (" + suspicious.size() + ")" : "ЧИСТО",
+                detected ? context.getString(R.string.badge_traces_fmt, suspicious.size())
+                        : context.getString(R.string.badge_clean),
                 details
         );
     }
@@ -327,7 +335,7 @@ public class RootTraceInspector {
         }
     }
 
-    public static String readSelinuxState() {
+    public static String readSelinuxState(Context context) {
         File enforce = new File("/sys/fs/selinux/enforce");
         if (enforce.canRead()) {
             try (BufferedReader r = new BufferedReader(new FileReader(enforce))) {
@@ -348,6 +356,6 @@ public class RootTraceInspector {
         } finally {
             if (p != null) p.destroy();
         }
-        return "Неизвестно";
+        return context.getString(R.string.selinux_unknown);
     }
 }
