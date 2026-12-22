@@ -22,6 +22,7 @@ public class ThemeConfig {
     private static final String KEY_CARD = "custom_card";
     private static final String KEY_RADIUS_DP = "custom_radius_dp";
     private static final String KEY_LAYOUT = "custom_layout";
+    private static final String KEY_DEFAULT_M3_V1211 = "default_m3_v1211";
 
     public int mode;
     public int accentColor;
@@ -38,6 +39,12 @@ public class ThemeConfig {
     public static ThemeConfig load(Context context) {
         SharedPreferences sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         ThemeConfig cfg = new ThemeConfig();
+        if (!sp.getBoolean(KEY_DEFAULT_M3_V1211, false)) {
+            sp.edit()
+                    .putInt(KEY_MODE, MODE_MATERIAL_YOU)
+                    .putBoolean(KEY_DEFAULT_M3_V1211, true)
+                    .apply();
+        }
         cfg.mode = sp.getInt(KEY_MODE, MODE_MATERIAL_YOU);
         cfg.accentColor = sp.getInt(KEY_ACCENT, Color.parseColor("#A8C7FA"));
         cfg.bgColor = sp.getInt(KEY_BG, Color.parseColor("#111318"));
