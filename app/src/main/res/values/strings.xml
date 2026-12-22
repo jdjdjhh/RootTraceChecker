@@ -1,17 +1,19 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="version_badge">v1.1.0 • Read-Only</string>
+    <string name="version_badge">v1.2.0 • Read-Only</string>
     <string name="disclaimer_btn">Disclaimer</string>
     <string name="theme_btn">Theme</string>
+    <string name="popup_btn">Popup</string>
+    <string name="explorer_btn">Explorer</string>
     <string name="disclaimer_title">Disclaimer (Read-Only)</string>
     <string name="disclaimer_ok">Got it</string>
     <string name="disclaimer_short">Disclaimer: This app runs strictly in read-only mode and never modifies any files on your device.</string>
-    <string name="disclaimer_full">This diagnostic application operates strictly in read-only mode.\n\n• It NEVER modifies, creates, or deletes any system or user files.\n• It NEVER alters partitions, bootloader state, or kernel parameters.\n• Requesting root access (su -c id) is optional and used solely to verify whether an installed root manager grants superuser privileges.\n\nAll root and temp-root trace checks are performed by safely reading accessible paths, build properties (getprop), installed packages, and the mount table (/proc/mounts).</string>
+    <string name="disclaimer_full">This diagnostic application operates strictly in read-only mode.\n\n• It NEVER modifies, creates, or deletes any system or user files.\n• It NEVER alters partitions, bootloader state, or kernel parameters.\n• Requesting root access (su -c) is optional and used solely for read-only diagnostics and read-only directory listing in the Explorer.\n\nAll checks and file previews are strictly read-only.</string>
 
     <string name="btn_check_with_root">Scan with Root</string>
     <string name="btn_check_no_root">Traces Only (No Root)</string>
     <string name="status_idle">Tap a button below to start diagnostics</string>
-    <string name="status_scanning_root">Requesting Root &amp; scanning…</string>
+    <string name="status_scanning_root">Requesting Root &amp; scanning (18 tests)…</string>
     <string name="status_scanning_traces">Scanning for traces…</string>
     <string name="trace_score_idle">Traces: —</string>
     <string name="trace_score_fmt">Indicators detected: %1$d of %2$d (%3$d%%)</string>
@@ -20,6 +22,26 @@
     <string name="summary_clean">Clean — no Root traces detected</string>
     <string name="summary_minimal">Minimal traces detected</string>
     <string name="summary_multiple">Multiple Root / Temp-Root traces detected</string>
+
+    <!-- Popup / Overlay -->
+    <string name="overlay_permission_needed">Please grant "Display over other apps" permission to use Popup Mode.</string>
+    <string name="overlay_title">Root Trace Popup</string>
+    <string name="overlay_scan_root">Root Scan</string>
+    <string name="overlay_scan_noroot">No-Root</string>
+    <string name="overlay_idle">Ready (Read-Only)</string>
+    <string name="overlay_minimize">_</string>
+    <string name="overlay_close">✕</string>
+
+    <!-- Read-Only Explorer -->
+    <string name="explorer_title">Read-Only Explorer</string>
+    <string name="explorer_banner">Read-Only Mode: Viewing files and directories only. Editing or deleting is disabled.</string>
+    <string name="explorer_root_switch">Root Mode (Expand)</string>
+    <string name="explorer_up">Up</string>
+    <string name="explorer_empty">Directory is empty or access denied</string>
+    <string name="explorer_root_denied">Root access denied — staying in standard mode</string>
+    <string name="explorer_file_preview">File Preview (Read-Only)</string>
+    <string name="explorer_file_unreadable">Cannot read file or binary content</string>
+    <string name="explorer_close">Close</string>
 
     <!-- Theme Customizer -->
     <string name="theme_dialog_title">Appearance &amp; Theme</string>
@@ -40,14 +62,16 @@
     <string name="theme_apply">Apply</string>
     <string name="theme_reset">Reset</string>
 
-    <!-- Inspector Categories & Titles -->
-    <string name="cat_root">Root Access</string>
-    <string name="cat_binaries">Binaries</string>
-    <string name="cat_managers">Managers</string>
-    <string name="cat_artifacts">File Artifacts</string>
-    <string name="cat_system">System</string>
-    <string name="cat_mounts">System &amp; Mounts</string>
+    <!-- Inspector Categories -->
+    <string name="cat_root">[Root] Access</string>
+    <string name="cat_root_deep">[Root] Deep Scan</string>
+    <string name="cat_binaries">[No-Root] Binaries</string>
+    <string name="cat_managers">[No-Root] Managers</string>
+    <string name="cat_artifacts">[No-Root] Artifacts</string>
+    <string name="cat_system">[No-Root] System</string>
+    <string name="cat_kernel">[No-Root] Kernel &amp; Proc</string>
 
+    <!-- Check Titles -->
     <string name="title_su_exec">su Execution (uid=0)</string>
     <string name="title_su_bins">su Binaries</string>
     <string name="title_magisk_busybox">Magisk / BusyBox Binaries</string>
@@ -56,9 +80,21 @@
     <string name="title_build_props">Build Properties (getprop)</string>
     <string name="title_boot_selinux">Bootloader &amp; SELinux</string>
     <string name="title_mounts">Mount Table (/proc/mounts)</string>
+    <string name="title_env_writable">PATH &amp; System Writability</string>
+    <string name="title_extra_props">Extra Boot &amp; ADB Props</string>
+    <string name="title_proc_version">Kernel Version (/proc/version)</string>
+    <string name="title_proc_maps">Process Maps &amp; Mountinfo</string>
 
-    <!-- Inspector Badges & Details -->
+    <string name="title_root_adb_dir">Deep /data/adb Inspection</string>
+    <string name="title_root_daemons">Active Root Daemons (ps)</string>
+    <string name="title_root_dmesg">Kernel dmesg Root Traces</string>
+    <string name="title_root_verity">dm-verity &amp; Partition State</string>
+    <string name="title_root_tmp_dir">Deep /data/local/tmp Inspection</string>
+    <string name="title_root_which_su">which su &amp; Magisk Version</string>
+
+    <!-- Badges & Details -->
     <string name="badge_skipped">SKIPPED</string>
+    <string name="badge_requires_root">NEEDS ROOT</string>
     <string name="badge_timeout">TIMEOUT</string>
     <string name="badge_granted">GRANTED</string>
     <string name="badge_denied">DENIED</string>
@@ -70,6 +106,7 @@
     <string name="badge_anomalies_fmt">ANOMALIES (%1$d)</string>
 
     <string name="detail_su_skipped">Scan without requesting superuser privileges</string>
+    <string name="detail_requires_root">Skipped: requires Root mode to inspect</string>
     <string name="detail_su_timeout">Root manager did not respond within 8 seconds</string>
     <string name="detail_su_exit_fmt">Exit code: %1$d</string>
     <string name="detail_su_unavailable_fmt">su binary unavailable (%1$s)</string>

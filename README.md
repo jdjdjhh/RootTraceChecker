@@ -1,29 +1,23 @@
 # Root Trace Checker
 
-A safe, strictly **read-only** Android diagnostic application that checks for active root access and detects how many traces were left behind by permanent or temporary (`temp-root`) privilege escalation.
+A safe, strictly **read-only** Android diagnostic application that checks for active root access, inspects how many traces were left behind by permanent or temporary (`temp-root`) privilege escalation, provides a draggable **Floating Popup Mode**, and includes a **Read-Only File Explorer**.
 
 ## Disclaimer
 
 This application operates **exclusively in read-only mode**:
 - It **never modifies, creates, or deletes** any system or user files.
 - It **never alters** partitions, bootloader state, or kernel parameters.
-- Requesting root access (`su -c id`) is optional, triggered only by the user, and used solely to verify whether an installed root manager grants `uid=0`.
+- Requesting root access (`su -c`) is optional, triggered only by the user, and used solely for read-only diagnostics and read-only directory listing.
 
-## Features (v1.1.0)
+## Features (v1.2.0)
 
-- **Bilingual Support (EN / RU):** Automatically adapts to your device's system language (English or Russian).
-- **3 UI Themes & Customizer:**
-  - **Classic:** Clean Material 3 dark slate interface.
-  - **Neon:** High-contrast cyberpunk aesthetic with glowing cyan/magenta accents and redesigned button layout.
-  - **Custom:** Customize accent, background, and card colors, button corner radius, and button arrangement (side-by-side or stacked), persisted automatically.
-- **Comprehensive Read-Only Diagnostics:**
-  1. **Root Access (`su -c id`)** — verifies whether `uid=0` is granted.
-  2. **`su`, `magisk`, `busybox` Binaries** — checks standard paths in `/system`, `/vendor`, `/sbin`, `/data/local`.
-  3. **Root & Framework Managers** — checks installed packages (Magisk, KernelSU, APatch, SuperSU, LSPosed/Xposed, etc.).
-  4. **Filesystem Artifacts** — checks leftover directories/files in `/data/adb/*`, `/cache/magisk.log`, `/data/local/tmp/*`, etc.
-  5. **Build & System Properties** — `ro.build.tags` (`test-keys`), `ro.debuggable`, `ro.secure`.
-  6. **Bootloader & SELinux** — `ro.boot.verifiedbootstate`, `ro.boot.flash.locked`, SELinux (`Enforcing` / `Permissive`).
-  7. **Mount Table (`/proc/mounts`)** — scans for `magisk`, `kernelsu`, `apatch`, `overlay`, or `rw` system mounts.
+- **Floating Popup Mode:** Draggable, collapsible overlay window (`SYSTEM_ALERT_WINDOW`) to run quick Root / No-Root trace scans on top of other apps.
+- **Read-Only File Explorer:** Browse files and directories safely without any edit/delete capabilities. Includes a **Root Mode** toggle to expand visibility into protected paths (`/data/adb`, `/data/local/tmp`, `/proc`, `/system`, `/vendor`) and preview text/config files read-only.
+- **18 Read-Only Diagnostic Tests (Root & No-Root):**
+  - **No-Root (12 tests):** `su` binaries, `magisk`/`busybox` binaries, Root/Xposed packages, `/data/adb` & `/data/local/tmp` artifacts, build properties, bootloader & SELinux state, `/proc/mounts`, `PATH` & system writability, extra boot/ADB props, `/proc/version`, and `/proc/self/maps` + `mountinfo`.
+  - **Root-Only Deep Scan (6 tests):** `su -c id` (`uid=0`), `/data/adb` listing, active root daemons (`ps -A`), kernel `dmesg` traces, `dm-verity` & partition verification state, `/data/local/tmp` inspection, and `which su` / `magisk -v`.
+- **Bilingual Support (EN / RU):** Automatically adapts to your device's system language.
+- **3 UI Themes & Live Customizer:** **Classic**, **Neon**, and **Custom** (accent, background, card colors, button corner radius, and button arrangement).
 
 ## Build
 

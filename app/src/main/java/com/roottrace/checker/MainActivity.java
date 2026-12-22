@@ -1,10 +1,13 @@
 package com.roottrace.checker;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +15,7 @@ import android.view.Window;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -36,6 +40,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView tvTraceScore;
     private TextView tvDeviceInfo;
     private ProgressBar progressTraces;
+    private MaterialButton btnExplorer;
+    private MaterialButton btnPopup;
     private MaterialButton btnTheme;
     private MaterialButton btnCheckWithRoot;
     private MaterialButton btnCheckNoRoot;
@@ -81,6 +87,8 @@ public class MainActivity extends AppCompatActivity {
         tvTraceScore = findViewById(R.id.tvTraceScore);
         tvDeviceInfo = findViewById(R.id.tvDeviceInfo);
         progressTraces = findViewById(R.id.progressTraces);
+        btnExplorer = findViewById(R.id.btnExplorer);
+        btnPopup = findViewById(R.id.btnPopup);
         btnTheme = findViewById(R.id.btnTheme);
         btnCheckWithRoot = findViewById(R.id.btnCheckWithRoot);
         btnCheckNoRoot = findViewById(R.id.btnCheckNoRoot);
@@ -99,9 +107,22 @@ public class MainActivity extends AppCompatActivity {
         applyTheme(themeConfig);
 
         findViewById(R.id.btnDisclaimer).setOnClickListener(v -> showDisclaimerDialog());
+        btnExplorer.setOnClickListener(v -> startActivity(new Intent(this, ExplorerActivity.class)));
+        btnPopup.setOnClickListener(v -> launchPopupMode());
         btnTheme.setOnClickListener(v -> showThemeCustomizerDialog());
         btnCheckWithRoot.setOnClickListener(v -> runDiagnostics(true));
         btnCheckNoRoot.setOnClickListener(v -> runDiagnostics(false));
+    }
+
+    private void launchPopupMode() {
+        if (!Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, R.string.overlay_permission_needed, Toast.LENGTH_LONG).show();
+            Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(intent);
+            return;
+        }
+        startService(new Intent(this, FloatingOverlayService.class));
     }
 
     private void applyTheme(ThemeConfig cfg) {
@@ -115,6 +136,10 @@ public class MainActivity extends AppCompatActivity {
         }
 
         tvVersionBadge.setTextColor(cfg.accentColor);
+        btnExplorer.setTextColor(cfg.accentColor);
+        btnExplorer.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
+        btnPopup.setTextColor(cfg.accentColor);
+        btnPopup.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
         btnTheme.setTextColor(cfg.accentColor);
         btnTheme.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
 

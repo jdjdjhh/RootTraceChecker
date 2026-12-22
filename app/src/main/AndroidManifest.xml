@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
     <queries>
         <package android:name="com.topjohnwu.magisk" />
         <package android:name="io.github.vvb2060.magisk" />
@@ -24,6 +26,7 @@
         android:roundIcon="@drawable/ic_shield_check"
         android:supportsRtl="true"
         android:theme="@style/Theme.RootTraceChecker">
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -32,6 +35,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ExplorerActivity"
+            android:exported="false" />
+
+        <service
+            android:name=".FloatingOverlayService"
+            android:exported="false" />
     </application>
 
 </manifest>

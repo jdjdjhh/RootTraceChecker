@@ -1,17 +1,19 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="version_badge">v1.1.0 • Read-Only</string>
+    <string name="version_badge">v1.2.0 • Read-Only</string>
     <string name="disclaimer_btn">Дисклеймер</string>
     <string name="theme_btn">Тема</string>
+    <string name="popup_btn">Окно</string>
+    <string name="explorer_btn">Проводник</string>
     <string name="disclaimer_title">Дисклеймер (Read-Only)</string>
     <string name="disclaimer_ok">Понятно</string>
     <string name="disclaimer_short">Дисклеймер: приложение работает исключительно в режиме чтения (read-only) и не изменяет никакие файлы на устройстве.</string>
-    <string name="disclaimer_full">Это диагностическое приложение работает строго в режиме чтения (read-only).\n\n• Оно НЕ изменяет, НЕ создаёт и НЕ удаляет системные или пользовательские файлы.\n• Оно НЕ модифицирует разделы, загрузчик или параметры ядра.\n• Запрос root-прав (команда su -c id) используется исключительно для проверки того, выдаёт ли установленный root-менеджер права суперпользователя.\n\nВсе проверки следов root и temp-root выполняются путём безопасного чтения доступных путей, свойств сборки (getprop), списка пакетов и таблицы монтирования (/proc/mounts).</string>
+    <string name="disclaimer_full">Это диагностическое приложение работает строго в режиме чтения (read-only).\n\n• Оно НЕ изменяет, НЕ создаёт и НЕ удаляет системные или пользовательские файлы.\n• Оно НЕ модифицирует разделы, загрузчик или параметры ядра.\n• Запрос root-прав (команда su -c) используется опционально — только для глубокой диагностики и чтения каталогов в Проводнике.\n\nВсе тесты и просмотр файлов работают исключительно на чтение.</string>
 
     <string name="btn_check_with_root">Проверить с Root</string>
     <string name="btn_check_no_root">Только следы (без Root)</string>
     <string name="status_idle">Нажмите кнопку ниже для запуска диагностики</string>
-    <string name="status_scanning_root">Запрос Root и сканирование…</string>
+    <string name="status_scanning_root">Запрос Root и сканирование (18 тестов)…</string>
     <string name="status_scanning_traces">Сканирование следов…</string>
     <string name="trace_score_idle">Следы: —</string>
     <string name="trace_score_fmt">Обнаружено индикаторов: %1$d из %2$d (%3$d%%)</string>
@@ -20,6 +22,26 @@
     <string name="summary_clean">Чисто — следов Root не обнаружено</string>
     <string name="summary_minimal">Обнаружены минимальные следы</string>
     <string name="summary_multiple">Обнаружены множественные следы Root / Temp-Root</string>
+
+    <!-- Popup / Overlay -->
+    <string name="overlay_permission_needed">Разрешите «Поверх других окон» для работы режима всплывающего окна.</string>
+    <string name="overlay_title">Root Trace Окно</string>
+    <string name="overlay_scan_root">С Root</string>
+    <string name="overlay_scan_noroot">Без Root</string>
+    <string name="overlay_idle">Готово (Read-Only)</string>
+    <string name="overlay_minimize">_</string>
+    <string name="overlay_close">✕</string>
+
+    <!-- Read-Only Explorer -->
+    <string name="explorer_title">Проводник (Read-Only)</string>
+    <string name="explorer_banner">Режим только чтения: просмотр папок и файлов. Изменение и удаление отключены.</string>
+    <string name="explorer_root_switch">Root-режим (Больше папок)</string>
+    <string name="explorer_up">Наверх</string>
+    <string name="explorer_empty">Папка пуста или нет доступа</string>
+    <string name="explorer_root_denied">В Root-правах отказано — обычный режим</string>
+    <string name="explorer_file_preview">Просмотр файла (Read-Only)</string>
+    <string name="explorer_file_unreadable">Не удалось прочитать файл или бинарный формат</string>
+    <string name="explorer_close">Закрыть</string>
 
     <!-- Theme Customizer -->
     <string name="theme_dialog_title">Оформление и тема</string>
@@ -40,14 +62,16 @@
     <string name="theme_apply">Применить</string>
     <string name="theme_reset">Сброс</string>
 
-    <!-- Inspector Categories & Titles -->
-    <string name="cat_root">Root-доступ</string>
-    <string name="cat_binaries">Бинарники</string>
-    <string name="cat_managers">Менеджеры</string>
-    <string name="cat_artifacts">Файловые следы</string>
-    <string name="cat_system">Система</string>
-    <string name="cat_mounts">Система и Mounts</string>
+    <!-- Inspector Categories -->
+    <string name="cat_root">[Root] Доступ</string>
+    <string name="cat_root_deep">[Root] Глубокий тест</string>
+    <string name="cat_binaries">[Без Root] Бинарники</string>
+    <string name="cat_managers">[Без Root] Менеджеры</string>
+    <string name="cat_artifacts">[Без Root] Артефакты</string>
+    <string name="cat_system">[Без Root] Система</string>
+    <string name="cat_kernel">[Без Root] Ядро и Proc</string>
 
+    <!-- Check Titles -->
     <string name="title_su_exec">Запрос su (uid=0)</string>
     <string name="title_su_bins">Бинарные файлы su</string>
     <string name="title_magisk_busybox">Бинарники Magisk / BusyBox</string>
@@ -56,9 +80,21 @@
     <string name="title_build_props">Свойства сборки (getprop)</string>
     <string name="title_boot_selinux">Загрузчик и SELinux</string>
     <string name="title_mounts">Таблица монтирования (/proc/mounts)</string>
+    <string name="title_env_writable">PATH и доступность системных папок</string>
+    <string name="title_extra_props">Доп. свойства Boot и ADB</string>
+    <string name="title_proc_version">Версия ядра (/proc/version)</string>
+    <string name="title_proc_maps">Карта памяти процесса и Mountinfo</string>
 
-    <!-- Inspector Badges & Details -->
+    <string name="title_root_adb_dir">Глубокая проверка /data/adb</string>
+    <string name="title_root_daemons">Активные Root-демоны (ps)</string>
+    <string name="title_root_dmesg">Следы в логе ядра (dmesg)</string>
+    <string name="title_root_verity">Статус dm-verity и разделов</string>
+    <string name="title_root_tmp_dir">Глубокая проверка /data/local/tmp</string>
+    <string name="title_root_which_su">Поиск which su и версия Magisk</string>
+
+    <!-- Badges & Details -->
     <string name="badge_skipped">ПРОПУЩЕНО</string>
+    <string name="badge_requires_root">НУЖЕН ROOT</string>
     <string name="badge_timeout">ТАЙМАУТ</string>
     <string name="badge_granted">ПОЛУЧЕН</string>
     <string name="badge_denied">ОТКЛОНЁН</string>
@@ -70,6 +106,7 @@
     <string name="badge_anomalies_fmt">ОТКЛОНЕНИЯ (%1$d)</string>
 
     <string name="detail_su_skipped">Проверка без запроса прав суперпользователя</string>
+    <string name="detail_requires_root">Пропущено: требуется Root-режим для проверки</string>
     <string name="detail_su_timeout">Ожидание ответа от менеджера прав превысило 8 секунд</string>
     <string name="detail_su_exit_fmt">Код выхода: %1$d</string>
     <string name="detail_su_unavailable_fmt">Бинарник su недоступен (%1$s)</string>

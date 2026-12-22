@@ -41,33 +41,65 @@
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnTheme"
+            android:id="@+id/btnExplorer"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginEnd="6dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="8dp"
+            android:text="@string/explorer_btn"
+            android:textColor="@color/accent_blue"
+            android:textSize="11sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="@color/accent_blue" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPopup"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
+            android:text="@string/popup_btn"
+            android:textColor="@color/accent_blue"
+            android:textSize="11sp"
+            app:cornerRadius="8dp"
+            app:strokeColor="@color/accent_blue" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTheme"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="4dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
             android:text="@string/theme_btn"
             android:textColor="@color/accent_blue"
-            android:textSize="12sp"
-            app:cornerRadius="10dp"
+            android:textSize="11sp"
+            app:cornerRadius="8dp"
             app:strokeColor="@color/accent_blue" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnDisclaimer"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="38dp"
+            android:layout_height="34dp"
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:minWidth="0dp"
-            android:paddingHorizontal="10dp"
+            android:paddingHorizontal="6dp"
             android:text="@string/disclaimer_btn"
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <com.google.android.material.card.MaterialCardView
