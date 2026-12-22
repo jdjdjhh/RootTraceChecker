@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="version_badge">v1.2.0 • Read-Only</string>
+    <string name="version_badge">v1.2.1 • Material You</string>
     <string name="disclaimer_btn">Disclaimer</string>
     <string name="theme_btn">Theme</string>
     <string name="popup_btn">Popup</string>
@@ -46,7 +46,7 @@
     <!-- Theme Customizer -->
     <string name="theme_dialog_title">Appearance &amp; Theme</string>
     <string name="theme_mode_label">Theme Preset</string>
-    <string name="theme_classic">Classic</string>
+    <string name="theme_classic">Material You</string>
     <string name="theme_neon">Neon</string>
     <string name="theme_custom">Custom</string>
     <string name="custom_accent_label">Accent &amp; Button Color</string>

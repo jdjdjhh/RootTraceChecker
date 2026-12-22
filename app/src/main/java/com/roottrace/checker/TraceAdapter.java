@@ -52,8 +52,16 @@ public class TraceAdapter extends RecyclerView.Adapter<TraceAdapter.ViewHolder> 
 
         if (themeConfig != null) {
             holder.card.setCardBackgroundColor(themeConfig.cardColor);
-            holder.card.setStrokeColor(item.detected ? statusColor : themeConfig.strokeColor);
+            holder.tvTitle.setTextColor(themeConfig.textPrimaryColor);
+            holder.tvDetails.setTextColor(themeConfig.textSecondaryColor);
             holder.tvCategory.setTextColor(themeConfig.accentColor);
+            if (themeConfig.mode == ThemeConfig.MODE_MATERIAL_YOU) {
+                holder.card.setStrokeWidth(item.detected ? 2 : 0);
+                holder.card.setStrokeColor(statusColor);
+            } else {
+                holder.card.setStrokeWidth(2);
+                holder.card.setStrokeColor(item.detected ? statusColor : themeConfig.strokeColor);
+            }
         }
     }
 

@@ -13,7 +13,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -25,6 +24,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -35,11 +36,13 @@ public class MainActivity extends AppCompatActivity {
     private MaterialCardView cardDisclaimer;
     private MaterialCardView cardSummary;
     private LinearLayout actionButtonsContainer;
+    private TextView tvAppTitle;
     private TextView tvVersionBadge;
+    private TextView tvDisclaimerShort;
     private TextView tvSummaryStatus;
     private TextView tvTraceScore;
     private TextView tvDeviceInfo;
-    private ProgressBar progressTraces;
+    private LinearProgressIndicator progressTraces;
     private MaterialButton btnExplorer;
     private MaterialButton btnPopup;
     private MaterialButton btnTheme;
@@ -47,27 +50,26 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton btnCheckNoRoot;
     private TraceAdapter adapter;
     private ThemeConfig themeConfig;
-    private RootTraceInspector.Report lastReport;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private static final int[] ACCENT_SWATCHES = {
-            Color.parseColor("#38BDF8"),
+            Color.parseColor("#A8C7FA"),
             Color.parseColor("#00F5D4"),
             Color.parseColor("#FF2A85"),
-            Color.parseColor("#A855F7"),
+            Color.parseColor("#D0BCFF"),
             Color.parseColor("#F59E0B"),
-            Color.parseColor("#22C55E")
+            Color.parseColor("#6DD58C")
     };
 
     private static final int[] BG_SWATCHES = {
-            Color.parseColor("#0F172A"),
+            Color.parseColor("#111318"),
             Color.parseColor("#060714"),
             Color.parseColor("#000000"),
             Color.parseColor("#18181B")
     };
 
     private static final int[] CARD_SWATCHES = {
-            Color.parseColor("#1E293B"),
+            Color.parseColor("#1D2026"),
             Color.parseColor("#11132B"),
             Color.parseColor("#141414"),
             Color.parseColor("#27272A")
@@ -82,7 +84,9 @@ public class MainActivity extends AppCompatActivity {
         cardDisclaimer = findViewById(R.id.cardDisclaimer);
         cardSummary = findViewById(R.id.cardSummary);
         actionButtonsContainer = findViewById(R.id.actionButtonsContainer);
+        tvAppTitle = findViewById(R.id.tvAppTitle);
         tvVersionBadge = findViewById(R.id.tvVersionBadge);
+        tvDisclaimerShort = findViewById(R.id.tvDisclaimerShort);
         tvSummaryStatus = findViewById(R.id.tvSummaryStatus);
         tvTraceScore = findViewById(R.id.tvTraceScore);
         tvDeviceInfo = findViewById(R.id.tvDeviceInfo);
@@ -126,7 +130,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void applyTheme(ThemeConfig cfg) {
-        cfg.applyPresetDefaultsIfNeeded();
+        cfg.applyPresetDefaultsIfNeeded(this);
         rootContainer.setBackgroundColor(cfg.bgColor);
 
         Window window = getWindow();
@@ -135,22 +139,36 @@ public class MainActivity extends AppCompatActivity {
             window.setNavigationBarColor(cfg.bgColor);
         }
 
+        tvAppTitle.setTextColor(cfg.textPrimaryColor);
         tvVersionBadge.setTextColor(cfg.accentColor);
+        tvDisclaimerShort.setTextColor(cfg.textPrimaryColor);
+        tvSummaryStatus.setTextColor(cfg.textPrimaryColor);
+        tvTraceScore.setTextColor(cfg.textSecondaryColor);
+        tvDeviceInfo.setTextColor(cfg.textSecondaryColor);
+
+        // Tonal pills
+        btnExplorer.setBackgroundTintList(ColorStateList.valueOf(cfg.cardColor));
         btnExplorer.setTextColor(cfg.accentColor);
-        btnExplorer.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
+        btnPopup.setBackgroundTintList(ColorStateList.valueOf(cfg.cardColor));
         btnPopup.setTextColor(cfg.accentColor);
-        btnPopup.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
+        btnTheme.setBackgroundTintList(ColorStateList.valueOf(cfg.cardColor));
         btnTheme.setTextColor(cfg.accentColor);
-        btnTheme.setStrokeColor(ColorStateList.valueOf(cfg.accentColor));
 
         cardDisclaimer.setCardBackgroundColor(cfg.disclaimerBgColor);
-        cardDisclaimer.setStrokeColor(cfg.accentColor);
-
         cardSummary.setCardBackgroundColor(cfg.cardColor);
-        cardSummary.setStrokeColor(cfg.strokeColor);
-        cardSummary.setStrokeWidth(cfg.mode == ThemeConfig.MODE_NEON ? dp(2) : dp(1));
 
-        progressTraces.setProgressTintList(ColorStateList.valueOf(cfg.accentColor));
+        if (cfg.mode == ThemeConfig.MODE_MATERIAL_YOU) {
+            cardDisclaimer.setStrokeWidth(0);
+            cardSummary.setStrokeWidth(0);
+        } else {
+            cardDisclaimer.setStrokeColor(cfg.accentColor);
+            cardDisclaimer.setStrokeWidth(dp(1));
+            cardSummary.setStrokeColor(cfg.strokeColor);
+            cardSummary.setStrokeWidth(cfg.mode == ThemeConfig.MODE_NEON ? dp(2) : dp(1));
+        }
+
+        progressTraces.setIndicatorColor(cfg.accentColor);
+        progressTraces.setTrackColor(cfg.disclaimerBgColor);
 
         int radiusPx = dp(cfg.buttonRadiusDp);
         btnCheckWithRoot.setCornerRadius(radiusPx);
@@ -159,31 +177,37 @@ public class MainActivity extends AppCompatActivity {
         btnCheckWithRoot.setBackgroundTintList(ColorStateList.valueOf(cfg.accentColor));
         btnCheckWithRoot.setTextColor(isColorLight(cfg.accentColor) ? Color.BLACK : Color.WHITE);
 
-        int secondaryColor = cfg.mode == ThemeConfig.MODE_NEON ? cfg.secondaryAccentColor : cfg.accentColor;
-        btnCheckNoRoot.setTextColor(secondaryColor);
-        btnCheckNoRoot.setStrokeColor(ColorStateList.valueOf(secondaryColor));
-        btnCheckNoRoot.setStrokeWidth(cfg.mode == ThemeConfig.MODE_NEON ? dp(2) : dp(1));
+        if (cfg.mode == ThemeConfig.MODE_NEON) {
+            btnCheckNoRoot.setBackgroundTintList(ColorStateList.valueOf(Color.TRANSPARENT));
+            btnCheckNoRoot.setTextColor(cfg.secondaryAccentColor);
+            btnCheckNoRoot.setStrokeColor(ColorStateList.valueOf(cfg.secondaryAccentColor));
+            btnCheckNoRoot.setStrokeWidth(dp(2));
+        } else {
+            btnCheckNoRoot.setBackgroundTintList(ColorStateList.valueOf(cfg.disclaimerBgColor));
+            btnCheckNoRoot.setTextColor(cfg.textPrimaryColor);
+            btnCheckNoRoot.setStrokeWidth(0);
+        }
 
         if (cfg.buttonLayout == ThemeConfig.LAYOUT_STACKED) {
             actionButtonsContainer.setOrientation(LinearLayout.VERTICAL);
             LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(54));
             p1.setMargins(0, 0, 0, dp(8));
             btnCheckWithRoot.setLayoutParams(p1);
 
             LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, dp(48));
+                    LinearLayout.LayoutParams.MATCH_PARENT, dp(54));
             p2.setMargins(0, 0, 0, 0);
             btnCheckNoRoot.setLayoutParams(p2);
         } else {
             actionButtonsContainer.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams p1 = new LinearLayout.LayoutParams(
-                    0, dp(48), 1f);
+                    0, dp(54), 1f);
             p1.setMargins(0, 0, dp(6), 0);
             btnCheckWithRoot.setLayoutParams(p1);
 
             LinearLayout.LayoutParams p2 = new LinearLayout.LayoutParams(
-                    0, dp(48), 1f);
+                    0, dp(54), 1f);
             p2.setMargins(dp(6), 0, 0, 0);
             btnCheckNoRoot.setLayoutParams(p2);
         }
@@ -194,7 +218,7 @@ public class MainActivity extends AppCompatActivity {
     private void showThemeCustomizerDialog() {
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_theme_customizer, null);
 
-        MaterialButton btnClassic = view.findViewById(R.id.btnPresetClassic);
+        MaterialButton btnMaterialYou = view.findViewById(R.id.btnPresetClassic);
         MaterialButton btnNeon = view.findViewById(R.id.btnPresetNeon);
         MaterialButton btnCustom = view.findViewById(R.id.btnPresetCustom);
         LinearLayout customPanel = view.findViewById(R.id.customOptionsPanel);
@@ -213,7 +237,7 @@ public class MainActivity extends AppCompatActivity {
         final ThemeConfig draft = ThemeConfig.load(this);
 
         Runnable refreshDialogState = () -> {
-            styleToggle(btnClassic, draft.mode == ThemeConfig.MODE_CLASSIC, draft.accentColor);
+            styleToggle(btnMaterialYou, draft.mode == ThemeConfig.MODE_MATERIAL_YOU, draft.accentColor);
             styleToggle(btnNeon, draft.mode == ThemeConfig.MODE_NEON, draft.accentColor);
             styleToggle(btnCustom, draft.mode == ThemeConfig.MODE_CUSTOM, draft.accentColor);
 
@@ -242,19 +266,19 @@ public class MainActivity extends AppCompatActivity {
             refreshDialogState.run();
         });
 
-        btnClassic.setOnClickListener(v -> {
-            draft.mode = ThemeConfig.MODE_CLASSIC;
-            draft.applyPresetDefaultsIfNeeded();
+        btnMaterialYou.setOnClickListener(v -> {
+            draft.mode = ThemeConfig.MODE_MATERIAL_YOU;
+            draft.applyPresetDefaultsIfNeeded(this);
             refreshDialogState.run();
         });
         btnNeon.setOnClickListener(v -> {
             draft.mode = ThemeConfig.MODE_NEON;
-            draft.applyPresetDefaultsIfNeeded();
+            draft.applyPresetDefaultsIfNeeded(this);
             refreshDialogState.run();
         });
         btnCustom.setOnClickListener(v -> {
             draft.mode = ThemeConfig.MODE_CUSTOM;
-            draft.applyPresetDefaultsIfNeeded();
+            draft.applyPresetDefaultsIfNeeded(this);
             refreshDialogState.run();
         });
 
@@ -287,7 +311,7 @@ public class MainActivity extends AppCompatActivity {
 
         refreshDialogState.run();
 
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.theme_dialog_title)
                 .setView(view)
                 .setPositiveButton(R.string.theme_apply, (d, w) -> {
@@ -296,8 +320,8 @@ public class MainActivity extends AppCompatActivity {
                     applyTheme(themeConfig);
                 })
                 .setNeutralButton(R.string.theme_reset, (d, w) -> {
-                    draft.mode = ThemeConfig.MODE_CLASSIC;
-                    draft.applyPresetDefaultsIfNeeded();
+                    draft.mode = ThemeConfig.MODE_MATERIAL_YOU;
+                    draft.applyPresetDefaultsIfNeeded(this);
                     themeConfig = draft;
                     themeConfig.save(this);
                     applyTheme(themeConfig);
@@ -341,7 +365,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showDisclaimerDialog() {
-        new AlertDialog.Builder(this)
+        new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.disclaimer_title)
                 .setMessage(R.string.disclaimer_full)
                 .setPositiveButton(R.string.disclaimer_ok, null)
@@ -357,7 +381,6 @@ public class MainActivity extends AppCompatActivity {
         executor.execute(() -> {
             RootTraceInspector.Report report = RootTraceInspector.runAllChecks(getApplicationContext(), requestRoot);
             runOnUiThread(() -> {
-                lastReport = report;
                 adapter.submitList(report.results);
                 updateSummary(report);
                 btnCheckWithRoot.setEnabled(true);
@@ -368,7 +391,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void updateSummary(RootTraceInspector.Report report) {
         int pct = report.totalCount > 0 ? (report.detectedCount * 100) / report.totalCount : 0;
-        progressTraces.setProgress(pct);
+        progressTraces.setProgressCompat(pct, true);
         tvTraceScore.setText(getString(R.string.trace_score_fmt, report.detectedCount, report.totalCount, pct));
 
         if (report.rootGranted) {

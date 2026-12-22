@@ -20,6 +20,7 @@
     </queries>
 
     <application
+        android:name=".RootTraceApp"
         android:allowBackup="false"
         android:icon="@drawable/ic_shield_check"
         android:label="@string/app_name"

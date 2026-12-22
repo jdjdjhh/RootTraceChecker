@@ -10,13 +10,13 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -53,7 +53,7 @@ public class ExplorerActivity extends AppCompatActivity {
 
     private TextView tvCurrentPath;
     private TextView tvEmpty;
-    private SwitchMaterial switchRoot;
+    private MaterialSwitch switchRoot;
     private EntryAdapter adapter;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
@@ -65,9 +65,18 @@ public class ExplorerActivity extends AppCompatActivity {
         themeConfig = ThemeConfig.load(this);
         LinearLayout root = findViewById(R.id.explorerRoot);
         MaterialCardView banner = findViewById(R.id.cardExplorerBanner);
+        TextView tvTitle = findViewById(R.id.tvExplorerTitle);
+        TextView tvBanner = findViewById(R.id.tvExplorerBanner);
         root.setBackgroundColor(themeConfig.bgColor);
+        tvTitle.setTextColor(themeConfig.textPrimaryColor);
+        tvBanner.setTextColor(themeConfig.textPrimaryColor);
         banner.setCardBackgroundColor(themeConfig.disclaimerBgColor);
-        banner.setStrokeColor(themeConfig.accentColor);
+        if (themeConfig.mode == ThemeConfig.MODE_MATERIAL_YOU) {
+            banner.setStrokeWidth(0);
+        } else {
+            banner.setStrokeColor(themeConfig.accentColor);
+            banner.setStrokeWidth(2);
+        }
         Window w = getWindow();
         if (w != null) {
             w.setStatusBarColor(themeConfig.bgColor);
@@ -75,8 +84,10 @@ public class ExplorerActivity extends AppCompatActivity {
         }
 
         tvCurrentPath = findViewById(R.id.tvCurrentPath);
+        tvCurrentPath.setTextColor(themeConfig.textPrimaryColor);
         tvEmpty = findViewById(R.id.tvExplorerEmpty);
         switchRoot = findViewById(R.id.switchExplorerRoot);
+        switchRoot.setTextColor(themeConfig.accentColor);
 
         RecyclerView rv = findViewById(R.id.rvExplorer);
         rv.setLayoutManager(new LinearLayoutManager(this));
@@ -189,7 +200,7 @@ public class ExplorerActivity extends AppCompatActivity {
                 content = sb.toString();
             }
             String finalContent = content.isEmpty() ? getString(R.string.explorer_file_unreadable) : content;
-            runOnUiThread(() -> new AlertDialog.Builder(this)
+            runOnUiThread(() -> new MaterialAlertDialogBuilder(this)
                     .setTitle(entry.name)
                     .setMessage(finalContent)
                     .setPositiveButton(R.string.explorer_close, null)
@@ -219,8 +230,14 @@ public class ExplorerActivity extends AppCompatActivity {
             h.tvType.setText(e.isDir ? "[DIR]" : "[FILE]");
             h.tvType.setTextColor(e.isDir ? themeConfig.accentColor : themeConfig.secondaryAccentColor);
             h.tvName.setText(e.name);
+            h.tvName.setTextColor(themeConfig.textPrimaryColor);
             h.card.setCardBackgroundColor(themeConfig.cardColor);
-            h.card.setStrokeColor(themeConfig.strokeColor);
+            if (themeConfig.mode == ThemeConfig.MODE_MATERIAL_YOU) {
+                h.card.setStrokeWidth(0);
+            } else {
+                h.card.setStrokeWidth(2);
+                h.card.setStrokeColor(themeConfig.strokeColor);
+            }
             h.itemView.setOnClickListener(v -> {
                 if (e.isDir) loadDirectory(e.fullPath);
                 else previewFile(e);

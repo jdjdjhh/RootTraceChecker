@@ -1,9 +1,11 @@
 <resources>
-    <style name="Theme.RootTraceChecker" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.RootTraceChecker" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accent_blue</item>
-        <item name="colorSurface">@color/card_dark</item>
+        <item name="colorSurface">@color/bg_dark</item>
+        <item name="colorSurfaceContainer">@color/card_dark</item>
+        <item name="colorPrimaryContainer">@color/card_disclaimer</item>
         <item name="android:colorBackground">@color/bg_dark</item>
-        <item name="android:statusBarColor">@color/bg_dark</item>
-        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

@@ -46,7 +46,9 @@ public class FloatingOverlayService extends Service {
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
 
         ContextThemeWrapper themedContext = new ContextThemeWrapper(this, R.style.Theme_RootTraceChecker);
-        overlayView = LayoutInflater.from(themedContext).inflate(R.layout.overlay_popup, null);
+        overlayView = LayoutInflater.from(
+                com.google.android.material.color.DynamicColors.wrapContextIfAvailable(themedContext)
+        ).inflate(R.layout.overlay_popup, null);
 
         int layoutType = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                 ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -63,7 +65,7 @@ public class FloatingOverlayService extends Service {
         params.x = 60;
         params.y = 180;
 
-        ThemeConfig cfg = ThemeConfig.load(this);
+        ThemeConfig cfg = ThemeConfig.load(themedContext);
         MaterialCardView card = overlayView.findViewById(R.id.overlayCard);
         TextView tvTitle = overlayView.findViewById(R.id.tvOverlayTitle);
         TextView tvStatus = overlayView.findViewById(R.id.tvOverlayStatus);
@@ -73,10 +75,19 @@ public class FloatingOverlayService extends Service {
         Button btnNoRoot = overlayView.findViewById(R.id.btnOverlayNoRoot);
 
         card.setCardBackgroundColor(cfg.cardColor);
-        card.setStrokeColor(cfg.accentColor);
+        if (cfg.mode == ThemeConfig.MODE_MATERIAL_YOU) {
+            card.setStrokeWidth(0);
+        } else {
+            card.setStrokeColor(cfg.accentColor);
+            card.setStrokeWidth(3);
+        }
         tvTitle.setTextColor(cfg.accentColor);
-        btnRoot.setBackgroundColor(cfg.accentColor);
+        tvStatus.setTextColor(cfg.textPrimaryColor);
+        tvDetails.setTextColor(cfg.textSecondaryColor);
+        btnRoot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(cfg.accentColor));
         btnRoot.setTextColor(Color.BLACK);
+        btnNoRoot.setBackgroundTintList(android.content.res.ColorStateList.valueOf(cfg.disclaimerBgColor));
+        btnNoRoot.setTextColor(cfg.textPrimaryColor);
 
         overlayView.findViewById(R.id.btnOverlayClose).setOnClickListener(v -> stopSelf());
         overlayView.findViewById(R.id.btnOverlayMinimize).setOnClickListener(v -> {

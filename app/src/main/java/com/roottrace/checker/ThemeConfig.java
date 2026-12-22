@@ -4,9 +4,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 
+import com.google.android.material.color.MaterialColors;
+
 public class ThemeConfig {
 
-    public static final int MODE_CLASSIC = 0;
+    public static final int MODE_MATERIAL_YOU = 0;
     public static final int MODE_NEON = 1;
     public static final int MODE_CUSTOM = 2;
 
@@ -28,19 +30,21 @@ public class ThemeConfig {
     public int cardColor;
     public int strokeColor;
     public int disclaimerBgColor;
+    public int textPrimaryColor;
+    public int textSecondaryColor;
     public int buttonRadiusDp;
     public int buttonLayout;
 
     public static ThemeConfig load(Context context) {
         SharedPreferences sp = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         ThemeConfig cfg = new ThemeConfig();
-        cfg.mode = sp.getInt(KEY_MODE, MODE_CLASSIC);
-        cfg.accentColor = sp.getInt(KEY_ACCENT, Color.parseColor("#38BDF8"));
-        cfg.bgColor = sp.getInt(KEY_BG, Color.parseColor("#0F172A"));
-        cfg.cardColor = sp.getInt(KEY_CARD, Color.parseColor("#1E293B"));
-        cfg.buttonRadiusDp = sp.getInt(KEY_RADIUS_DP, 12);
+        cfg.mode = sp.getInt(KEY_MODE, MODE_MATERIAL_YOU);
+        cfg.accentColor = sp.getInt(KEY_ACCENT, Color.parseColor("#A8C7FA"));
+        cfg.bgColor = sp.getInt(KEY_BG, Color.parseColor("#111318"));
+        cfg.cardColor = sp.getInt(KEY_CARD, Color.parseColor("#1D2026"));
+        cfg.buttonRadiusDp = sp.getInt(KEY_RADIUS_DP, 28);
         cfg.buttonLayout = sp.getInt(KEY_LAYOUT, LAYOUT_ROW);
-        cfg.applyPresetDefaultsIfNeeded();
+        cfg.applyPresetDefaultsIfNeeded(context);
         return cfg;
     }
 
@@ -56,15 +60,17 @@ public class ThemeConfig {
                 .apply();
     }
 
-    public void applyPresetDefaultsIfNeeded() {
-        if (mode == MODE_CLASSIC) {
-            bgColor = Color.parseColor("#0F172A");
-            cardColor = Color.parseColor("#1E293B");
-            accentColor = Color.parseColor("#38BDF8");
-            secondaryAccentColor = Color.parseColor("#38BDF8");
-            strokeColor = Color.parseColor("#334155");
-            disclaimerBgColor = Color.parseColor("#172554");
-            buttonRadiusDp = 12;
+    public void applyPresetDefaultsIfNeeded(Context context) {
+        if (mode == MODE_MATERIAL_YOU) {
+            bgColor = MaterialColors.getColor(context, android.R.attr.colorBackground, Color.parseColor("#111318"));
+            cardColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorSurfaceContainer, Color.parseColor("#1D2026"));
+            accentColor = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, Color.parseColor("#A8C7FA"));
+            secondaryAccentColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorSecondary, Color.parseColor("#BCC7DC"));
+            disclaimerBgColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorPrimaryContainer, Color.parseColor("#283041"));
+            strokeColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOutlineVariant, Color.parseColor("#44474F"));
+            textPrimaryColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurface, Color.parseColor("#E2E2E9"));
+            textSecondaryColor = MaterialColors.getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant, Color.parseColor("#C4C6D0"));
+            buttonRadiusDp = 28;
             buttonLayout = LAYOUT_ROW;
         } else if (mode == MODE_NEON) {
             bgColor = Color.parseColor("#060714");
@@ -73,12 +79,16 @@ public class ThemeConfig {
             secondaryAccentColor = Color.parseColor("#FF2A85");
             strokeColor = Color.parseColor("#00F5D4");
             disclaimerBgColor = Color.parseColor("#1B0F2E");
+            textPrimaryColor = Color.parseColor("#F8FAFC");
+            textSecondaryColor = Color.parseColor("#94A3B8");
             buttonRadiusDp = 24;
             buttonLayout = LAYOUT_STACKED;
         } else {
             secondaryAccentColor = accentColor;
-            strokeColor = accentColor;
-            disclaimerBgColor = blendColor(cardColor, accentColor, 0.18f);
+            strokeColor = blendColor(cardColor, accentColor, 0.35f);
+            disclaimerBgColor = blendColor(cardColor, accentColor, 0.22f);
+            textPrimaryColor = Color.parseColor("#F8FAFC");
+            textSecondaryColor = Color.parseColor("#94A3B8");
         }
     }
 
