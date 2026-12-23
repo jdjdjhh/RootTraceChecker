@@ -9,7 +9,10 @@ This application operates **exclusively in read-only mode**:
 - It **never alters** partitions, bootloader state, or kernel parameters.
 - Requesting root access (`su -c`) is optional, triggered only by the user, and used solely for read-only diagnostics and read-only directory listing.
 
-## Features (v1.2.0)
+## Features (v1.3.0-beta)
+
+- **Root-Check App Audit:** A read-only scan of installed APK/Dex signatures and native library names to identify apps that may check for SU, Magisk/KernelSU/APatch, RootBeer, Frida/Xposed, build tags, SELinux, `/proc`, Play Integrity/SafetyNet, or verified boot.
+- **Beta UI:** Updated version badge and a dedicated app-audit screen alongside the existing themes and read-only explorer.
 
 - **Floating Popup Mode:** Draggable, collapsible overlay window (`SYSTEM_ALERT_WINDOW`) to run quick Root / No-Root trace scans on top of other apps.
 - **Read-Only File Explorer:** Browse files and directories safely without any edit/delete capabilities. Includes a **Root Mode** toggle to expand visibility into protected paths (`/data/adb`, `/data/local/tmp`, `/proc`, `/system`, `/vendor`) and preview text/config files read-only.

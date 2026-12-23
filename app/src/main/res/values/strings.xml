@@ -1,10 +1,17 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="version_badge">v1.2.1.1 • Material You</string>
+    <string name="version_badge">v1.3.0-beta • App Audit</string>
     <string name="disclaimer_btn">Disclaimer</string>
     <string name="theme_btn">Theme</string>
     <string name="popup_btn">Popup</string>
     <string name="explorer_btn">Explorer</string>
+    <string name="audit_btn">App Audit</string>
+    <string name="audit_title">Root-Check App Audit</string>
+    <string name="audit_rescan">Rescan</string>
+    <string name="audit_scanning">Scanning installed app packages…</string>
+    <string name="audit_count_fmt">Possible root-aware apps: %1$d</string>
+    <string name="audit_score_fmt">Risk score: %1$d</string>
+    <string name="audit_disclaimer">Read-only heuristic scan: the app inspects APK/Dex signatures and native library names. A match indicates possible root detection behavior, not proof of an active check or bypass.</string>
     <string name="disclaimer_title">Disclaimer (Read-Only)</string>
     <string name="disclaimer_ok">Got it</string>
     <string name="disclaimer_short">Disclaimer: This app runs strictly in read-only mode and never modifies any files on your device.</string>

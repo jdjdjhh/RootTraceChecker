@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
 
     <queries>
         <package android:name="com.topjohnwu.magisk" />
@@ -39,6 +40,10 @@
 
         <activity
             android:name=".ExplorerActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AppAuditActivity"
             android:exported="false" />
 
         <service

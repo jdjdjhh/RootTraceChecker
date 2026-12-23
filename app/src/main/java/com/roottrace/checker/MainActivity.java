@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton btnExplorer;
     private MaterialButton btnPopup;
     private MaterialButton btnTheme;
+    private MaterialButton btnAppAudit;
     private MaterialButton btnCheckWithRoot;
     private MaterialButton btnCheckNoRoot;
     private TraceAdapter adapter;
@@ -94,6 +95,7 @@ public class MainActivity extends AppCompatActivity {
         btnExplorer = findViewById(R.id.btnExplorer);
         btnPopup = findViewById(R.id.btnPopup);
         btnTheme = findViewById(R.id.btnTheme);
+        btnAppAudit = findViewById(R.id.btnAppAudit);
         btnCheckWithRoot = findViewById(R.id.btnCheckWithRoot);
         btnCheckNoRoot = findViewById(R.id.btnCheckNoRoot);
 
@@ -114,6 +116,7 @@ public class MainActivity extends AppCompatActivity {
         btnExplorer.setOnClickListener(v -> startActivity(new Intent(this, ExplorerActivity.class)));
         btnPopup.setOnClickListener(v -> launchPopupMode());
         btnTheme.setOnClickListener(v -> showThemeCustomizerDialog());
+        btnAppAudit.setOnClickListener(v -> startActivity(new Intent(this, AppAuditActivity.class)));
         btnCheckWithRoot.setOnClickListener(v -> runDiagnostics(true));
         btnCheckNoRoot.setOnClickListener(v -> runDiagnostics(false));
     }
@@ -153,6 +156,8 @@ public class MainActivity extends AppCompatActivity {
         btnPopup.setTextColor(cfg.accentColor);
         btnTheme.setBackgroundTintList(ColorStateList.valueOf(cfg.cardColor));
         btnTheme.setTextColor(cfg.accentColor);
+        btnAppAudit.setBackgroundTintList(ColorStateList.valueOf(cfg.cardColor));
+        btnAppAudit.setTextColor(cfg.accentColor);
 
         cardDisclaimer.setCardBackgroundColor(cfg.disclaimerBgColor);
         cardSummary.setCardBackgroundColor(cfg.cardColor);

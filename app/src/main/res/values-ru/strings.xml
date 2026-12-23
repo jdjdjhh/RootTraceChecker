@@ -1,10 +1,17 @@
 <resources>
     <string name="app_name">Root Trace Checker</string>
-    <string name="version_badge">v1.2.1.1 • Material You</string>
+    <string name="version_badge">v1.3.0-beta • Аудит приложений</string>
     <string name="disclaimer_btn">Дисклеймер</string>
     <string name="theme_btn">Тема</string>
     <string name="popup_btn">Окно</string>
     <string name="explorer_btn">Проводник</string>
+    <string name="audit_btn">Аудит приложений</string>
+    <string name="audit_title">Аудит root-проверок приложений</string>
+    <string name="audit_rescan">Повторить</string>
+    <string name="audit_scanning">Сканирование установленных приложений…</string>
+    <string name="audit_count_fmt">Возможных root-aware приложений: %1$d</string>
+    <string name="audit_score_fmt">Оценка риска: %1$d</string>
+    <string name="audit_disclaimer">Только чтение и эвристика: приложение анализирует подписи APK/Dex и native-библиотеки. Совпадение показывает возможную проверку Root, но не доказывает конкретный метод или активную проверку.</string>
     <string name="disclaimer_title">Дисклеймер (Read-Only)</string>
     <string name="disclaimer_ok">Понятно</string>
     <string name="disclaimer_short">Дисклеймер: приложение работает исключительно в режиме чтения (read-only) и не изменяет никакие файлы на устройстве.</string>
